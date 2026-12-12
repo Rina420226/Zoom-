@@ -86,7 +86,7 @@ UPDATE_CHNL_LNK = environ.get('UPDATE_CHNL_LNK', 'https://t.me/dreamxbotz')
 # ==============================================================================
 # Primary MongoDB Connection URI & Database details
 DATABASE_URI = environ.get('DATABASE_URI', '')
-DATABASE_NAME = environ.get('DATABASE_NAME', 'Cluster0')
+DATABASE_NAME = environ.get('DATABASE_NAME', 'DreamX')
 COLLECTION_NAME = environ.get('COLLECTION_NAME', 'dreamcinezone_files')
 
 # Secondary MongoDB for multiple DB load balancing
