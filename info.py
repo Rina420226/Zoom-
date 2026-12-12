@@ -257,7 +257,7 @@ FQDN = (
     else f"{APP_NAME}.herokuapp.com"
 )
 FQDN = re.sub(r'^https?://', '', str(FQDN)).rstrip('/')
-NO_PORT = is_enabled(environ.get('NO_PORT'), False)
+NO_PORT = is_enabled(environ.get('NO_PORT'), True)
 HAS_SSL = is_enabled(getenv('HAS_SSL'), True)
 
 # Public URL construction
