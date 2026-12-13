@@ -76,9 +76,9 @@ AUTH_USERS = (auth_users + ADMINS) if auth_users else []
 PREMIUM_USER = [int(user) if id_pattern.search(user) else user for user in environ.get('PREMIUM_USER', '').split()]
 
 # Social & Community Links
-GRP_LNK = environ.get('GRP_LNK', 'https://t.me/dreamxbotz')
-OWNER_LNK = environ.get('OWNER_LNK', 'https://t.me/dreamxbotz')
-UPDATE_CHNL_LNK = environ.get('UPDATE_CHNL_LNK', 'https://t.me/dreamxbotz')
+GRP_LNK = environ.get('GRP_LNK', 'https://t.me/Mrs_movies_request')
+OWNER_LNK = environ.get('OWNER_LNK', 'https://t.me/Tudukora_bot')
+UPDATE_CHNL_LNK = environ.get('UPDATE_CHNL_LNK', 'https://t.me/+0QnKVVq6v2s0NGNl')
 
 
 # ==============================================================================
@@ -131,7 +131,7 @@ INDEX_CAPTION = is_enabled(environ.get('SAVE_CAPTION', "True"), True)
 COVERX = is_enabled(environ.get('COVERX', "True"), True)
 PROTECT_CONTENT = is_enabled(environ.get('PROTECT_CONTENT', "False"), False)
 PM_SEARCH = is_enabled(environ.get('PM_SEARCH', "True"), True)
-EMOJI_MODE = is_enabled(environ.get('EMOJI_MODE', "True"), True)
+EMOJI_MODE = is_enabled(environ.get('EMOJI_MODE', "False"), False)
 BUTTON_MODE = is_enabled(environ.get('BUTTON_MODE', "False"), False)
 P_TTI_SHOW_OFF = is_enabled(environ.get('P_TTI_SHOW_OFF', "False"), False)
 MAX_BTN = is_enabled(environ.get('MAX_BTN', "True"), True)
@@ -206,12 +206,12 @@ TUTORIAL_2 = environ.get("TUTORIAL_2", "https://t.me/dreamxbotz")
 TUTORIAL_3 = environ.get("TUTORIAL_3", "https://t.me/dreamxbotz")
 
 # Primary Shortener
-SHORTENER_WEBSITE = environ.get("SHORTENER_WEBSITE", "")
-SHORTENER_API = environ.get("SHORTENER_API", "")
+SHORTENER_WEBSITE = environ.get("SHORTENER_WEBSITE", "ShrinkMe.io")
+SHORTENER_API = environ.get("SHORTENER_API", "79bfe9f22cb7a7177ad37f940cbc203ec8631610")
 
 # Secondary Shortener
-SHORTENER_WEBSITE2 = environ.get("SHORTENER_WEBSITE2", "")
-SHORTENER_API2 = environ.get("SHORTENER_API2", "")
+SHORTENER_WEBSITE2 = environ.get("SHORTENER_WEBSITE2", "shrtfly.com")
+SHORTENER_API2 = environ.get("SHORTENER_API2", "cc025e6017775a4cf3098942899493f2")
 
 # Tertiary Shortener
 SHORTENER_WEBSITE3 = environ.get("SHORTENER_WEBSITE3", "")
