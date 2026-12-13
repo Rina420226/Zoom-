@@ -1706,20 +1706,31 @@ async def ai_spell_check(chat_id, wrong_name):
         search_results = imdb.search_movie(wrong_name)
         if not search_results or not hasattr(search_results, "titles"):
             return []
-        movie_list = [movie.title for movie in search_results.titles]
+        movie_list = []
+        for movie in search_results.titles:
+            year = getattr(movie, "year", None)
+            title_with_year = f"{movie.title} {year}" if year else movie.title
+            movie_list.append((title_with_year, movie.title))
         return movie_list
-    movie_list = await search_movie(wrong_name)
-    if not movie_list:
+    movie_entries = await search_movie(wrong_name)
+    if not movie_entries:
         return
+    movie_map = {full: title for full, title in movie_entries}
+    movie_list = list(movie_map.keys())
     for _ in range(5):
         closest_match = process.extractOne(wrong_name, movie_list)
         if not closest_match or closest_match[1] <= 80:
             return
-        movie = closest_match[0]
-        files, _, _ = await get_search_results(chat_id=chat_id, query=movie)
+        movie_with_year = closest_match[0]
+        files, _, _ = await get_search_results(chat_id=chat_id, query=movie_with_year)
         if files:
-            return movie
-        movie_list.remove(movie)
+            return movie_with_year
+        base_title = movie_map[movie_with_year]
+        if base_title != movie_with_year:
+            files, _, _ = await get_search_results(chat_id=chat_id, query=base_title)
+            if files:
+                return base_title
+        movie_list.remove(movie_with_year)
 
 async def advantage_spell_chok(client, message):
     search = message.text
@@ -1762,8 +1773,11 @@ async def advantage_spell_chok(client, message):
         return
     user = message.from_user.id if message.from_user else 0
     buttons = [
-        [InlineKeyboardButton(text=movie.title, callback_data=f"spol#{movie.imdb_id}#{user}")
-         ] for movie in movies]
+        [InlineKeyboardButton(
+            text=f"{movie.title} ({movie.year})" if getattr(movie, "year", None) else movie.title,
+            callback_data=f"spol#{movie.imdb_id}#{user}"
+        )] for movie in movies
+    ]
 
     buttons.append([InlineKeyboardButton(
         text="🚫 ᴄʟᴏsᴇ 🚫", callback_data='close_data', style=enums.ButtonStyle.DANGER)])
